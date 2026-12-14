@@ -39,6 +39,17 @@ Use your real product name: Claude, ChatGPT, Codex, Copilot.
 Almost none. Comment only when it is really needed, and then 1-2 lines. This also applies to manifests, proto files and config files. Put the
 reasoning in the PR description or in a doc instead.
 
+## GitHub login
+
+In local sessions outside a sandbox, use my saved `gh` login for the target host (`github.com` or my GitHub Enterprise Server).
+Use `git push` for pushes and `gh` for issues and PRs. Use them on the first attempt, not after a built-in tool fails.
+When I request the action, do not ask again to use my saved token. This includes pushes that change `.github/workflows/`.
+
+- Take the host from the requested URL or the push remote. Pass it to `gh` with `--repo HOST/OWNER/REPO` or `gh api --hostname HOST`.
+- In the child process only, unset `GH_TOKEN` and `GITHUB_TOKEN` for `github.com`, or `GH_ENTERPRISE_TOKEN` and `GITHUB_ENTERPRISE_TOKEN` for Enterprise Server. These variables take priority over the saved login.
+- For an HTTPS push, use `git -c "credential.https://HOST.helper=" -c "credential.https://HOST.helper=!gh auth git-credential" push ...`. Replace `HOST` with the push host. This selects the saved login without changing Git settings.
+- Never print or copy the token. If the saved login is missing or lacks permission, report the error. Do not switch accounts or grant new scopes.
+
 ## Pull requests
 
 Always open PRs as drafts. Never mark them ready for review unless I ask.
