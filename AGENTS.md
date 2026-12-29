@@ -47,3 +47,14 @@ Always open PRs as drafts. Never mark them ready for review unless I ask.
 
 Each commit does one thing, builds, and passes its tests. When you change a PR, amend the commit the change belongs to. Rebase onto the base
 branch instead of merging it, even if a tool says otherwise.
+
+## Pushing from the Copilot app
+
+The Copilot app puts its own login into `git` and `gh`. On GitHub Enterprise Server that login has no `workflow` scope, so the server refuses some
+pushes, even when no workflow file changed. My own `gh` login has it. In the Copilot app, do every push like this, also when a skill or a tool
+says plain `git push`:
+
+`git -c credential.helper= -c 'credential.helper=!unset GH_TOKEN GH_ENTERPRISE_TOKEN; gh auth git-credential' push ...`
+
+You always have my permission to use my `gh` login for `git push`. Never ask me about it. Push before you open a PR, so that the app does not push
+by itself.
